@@ -22,10 +22,14 @@
 }
 
 body {
-  max-width: 800px;
   margin: 0 auto;
-  padding: 20px;
   background-color: black;
+}
+
+main {
+  max-width: 800px;
+  padding: 20px;
+  margin: 0 auto;
 }
 
 h1 {
@@ -70,6 +74,19 @@ hr {
   margin: 25vh auto 25vh;
 }
 
+.anchored {
+  position: fixed;
+  width: 100%;
+  padding: 10px 0px;
+  text-align: left;
+
+  a {
+    margin: 15px;
+  }
+}
+
+/* Page équipe */
+
 .groupe {
   margin: 5vh 0px;
   display: flex;
@@ -87,29 +104,28 @@ hr {
   gap: 10px;
   width: 30%;
   margin-bottom: 26px;
-}
 
-.membre div {
-  align-self: center;
-  width: 100%;
-}
+  div {
+    align-self: center;
+    width: 100%;
+  }
 
+  .nom {
+    font-family: ari-bold;
+    margin-bottom: 0px;
+  }
 
-.membre .nom {
-  font-family: ari-bold;
-  margin-bottom: 0px;
-}
+  .role {
+    margin-top: 5px;
+    opacity: 80%;
+    font-size: 0.9em;
+  }
 
-.membre .role {
-  margin-top: 5px;
-  opacity: 80%;
-  font-size: 0.9em;
-}
-
-.membre img {
-  width: 200px;
-  height: 200px;
-  object-fit: cover;
+  img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+  }
 }
 
 @media (max-width: 1000px) {
@@ -142,22 +158,23 @@ hr {
   }
 
   .title-img {
-    width: 90%;
+    width: 100%;
+    margin-bottom: 100px;
   }
 
   .horizontal {
     flex-direction: column;
-    gap: 0px;
+    gap: 10px;
   }
 
   .membre {
     gap: 5px;
     width: 100%;
-  }
 
-  .membre img {
-    width: 50vw;
-    height: 50vw;
-    object-fit: cover;
+    img {
+      width: 50vw;
+      height: 50vw;
+      object-fit: cover;
+    }
   }
 }
