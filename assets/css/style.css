@@ -13,23 +13,50 @@
   src: url(/assets/fonts/ari-w9500-display.ttf);
 }
 
+:root {
+  --texte: white;
+  --inverse: rgb(0, 0, 0);
+  --background: rgb(0, 0, 0);
+  --inverse-background: rgb(255, 255, 255);
+}
+
 * {
-  color: white;
+  color: var(--texte);
   text-align: center;
   font-size: 1.1em;
   font-family: ari;
-  transition: all 0.5 ease-in-out;
 }
 
 body {
-  margin: 0 auto;
-  background-color: black;
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--background);
+  /* background-image: url(../img/mur_background.png);
+  background-size: 160px; */
+}
+
+header {
+  width: 100%;
+  padding: 10px 0px;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 20px;
+
+  a {
+    margin: 15px;
+  }
 }
 
 main {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
   max-width: 800px;
-  padding: 20px;
-  margin: 0 auto;
 }
 
 h1 {
@@ -37,8 +64,13 @@ h1 {
 }
 
 h2 {
+  font-size: 1.9em;
+}
+
+h3 {
   font-size: 1.7em;
 }
+
 
 .title {
   display: none;
@@ -53,11 +85,6 @@ h2 {
   width: 70%;
 }
 
-hr {
-  width: 20%;
-  color: rgb(78, 78, 78);
-}
-
 .horizontal {
   display: flex;
   flex-direction: row;
@@ -70,19 +97,21 @@ hr {
   text-shadow: white 0px 0px 5px;
 }
 
-.main {
-  margin: 25vh auto 25vh;
+.bouton {
+  background-color: var(--background);
+  color: var(--texte);
+  padding: 15px;
+  margin: 0px 15px;
+  border: 1px white solid;
+  text-decoration: none;
+  font-family: ari-bold;
+  width: fit-content;
 }
 
-.anchored {
-  position: fixed;
-  width: 100%;
-  padding: 10px 0px;
-  text-align: left;
+.bouton:hover {
+  background-color: var(--inverse-background);
+  color: var(--inverse);
 
-  a {
-    margin: 15px;
-  }
 }
 
 /* Page équipe */
@@ -147,14 +176,15 @@ hr {
 
   h2 {
     font-size: 3.5em;
+    text-overflow: ellipsis;
   }
 
   .silhouette {
     width: 60%;
   }
 
-  .main {
-    margin: 45vh auto 45vh;
+  .content {
+    margin: 45vh auto 20vh;
   }
 
   .title-img {
@@ -175,6 +205,11 @@ hr {
       width: 50vw;
       height: 50vw;
       object-fit: cover;
+    }
+
+    .nom {
+      font-size: 1.2em;
+      margin: 50px;
     }
   }
 }
